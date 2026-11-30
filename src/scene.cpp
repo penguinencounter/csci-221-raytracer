@@ -5,13 +5,20 @@
 #include <cmath>
 #include <memory>
 
+const float SHADOW_MAX_T = 0.99999f;
+
 bool Scene::in_shadow(Vector pt) {
     Vector delta = pt - this->light_pos;
     Ray r = Ray(this->light_pos, delta);
 
     // TODO: get rid of auto
     for(auto i = this->shapes.begin(); i != this->shapes.end(); ++i) {
-        if((*i)->collide(r)) return true;
+        std::optional<Ray> col = (*i)->collide(r);
+        if(col) {
+            // check to make sure collision is in front of the point in question
+            float t = r.time_at_point(col->pos);
+            if(t < SHADOW_MAX_T) return true;
+        }
     }
     return false;
 }
