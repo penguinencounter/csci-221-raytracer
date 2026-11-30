@@ -1,0 +1,84 @@
+#include "scene.hpp"
+#include "colorv2.hpp"
+#include "shape.hpp"
+#include <algorithm>
+#include <cmath>
+#include <memory>
+
+bool Scene::in_shadow(Vector pt) {
+    Vector delta = pt - this->light_pos;
+    Ray r = Ray(this->light_pos, delta);
+
+    // TODO: get rid of auto
+    for(auto i = this->shapes.begin(); i != this->shapes.end(); ++i) {
+        if((*i)->collide(r)) return true;
+    }
+    return false;
+}
+
+const float REFL_EPSILON = 0.00001f;
+const int MAX_REFLECTIONS = 10;
+
+sRGB Scene::ray_color_helper(Ray r, int depth) {
+    if(depth >= MAX_REFLECTIONS) return {0, 0, 0};
+    float closest_t = INFINITY;
+    int closest_idx = -1;
+    Ray closest_ray = {};
+
+    for(int i = 0; i < this->shapes.size(); ++i) {
+        std::optional<Ray> col = this->shapes[i]->collide(r);
+        if(!col) continue;
+
+        float t = r.time_at_point(col->pos);
+        if(t < closest_t) {
+            closest_t = t;
+            closest_idx = i;
+            closest_ray = col.value();
+        }
+    }
+
+    if(closest_idx == -1) return {0, 0, 0};
+
+    std::unique_ptr<Shape> &s = this->shapes[closest_idx];
+    sRGB shape_color = s->color;
+    float refl = s->reflectivity;
+
+    // FIXME: maybe do these in sRGBf to avoid rounding errors
+    sRGB amb = shape_color * this->ambient_strength(refl);
+    sRGB dif = shape_color * this->diffuse_strength(closest_ray, refl);
+    sRGB spc = sRGB(255, 255, 255) *
+        this->specular_strength(closest_ray, r.vel);
+    
+    Ray refl_ray {
+        .pos = r.point_at_time(closest_t),
+        .vel = r.vel.reflect_off(closest_ray.vel)
+    };
+    refl_ray = refl_ray.ray_at_time(REFL_EPSILON);
+    
+    sRGB ref = this->ray_color_helper(refl_ray, depth + 1) * refl;
+
+    return amb + dif + spc + ref;
+}
+
+sRGB Scene::ray_color(Ray r) {
+    return this->ray_color_helper(r, 0);
+}
+
+float Scene::ambient_strength(float refl) {
+    return this->ambient * (1 - refl);
+}
+
+float Scene::diffuse_strength(Ray col, float refl) {
+    // I think it's not mathematically correct that the reflectivity factor
+    // should be multiplied twice like this, but it's what the spec says.
+    float amb = this->ambient_strength(refl);
+    Vector lt = this->light_pos - col.pos;
+    return (1 - amb) * (1 - refl) * std::max(0.0f, col.vel.dot(lt));
+}
+
+float Scene::specular_strength(Ray col, Vector dir) {
+    Vector lt = this->light_pos - col.pos;
+    Vector half = (lt + dir.normalized()).normalized();
+    return this->specular_intensity *
+        std::pow((1 - half.dot(col.vel)), this->specular_power);
+}
