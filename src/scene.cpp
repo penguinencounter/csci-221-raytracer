@@ -42,12 +42,17 @@ sRGB Scene::ray_color_helper(Ray r, int depth) {
     std::unique_ptr<Shape> &s = this->shapes[closest_idx];
     sRGB shape_color = s->color;
     float refl = s->reflectivity;
+    bool shadow = this->in_shadow(closest_ray.pos);
 
     // FIXME: maybe do these in sRGBf to avoid rounding errors
     sRGB amb = shape_color * this->ambient_strength(refl);
-    sRGB dif = shape_color * this->diffuse_strength(closest_ray, refl);
-    sRGB spc = sRGB(255, 255, 255) *
-        this->specular_strength(closest_ray, r.vel);
+    sRGB dif {0, 0, 0};
+    sRGB spc {0, 0, 0};
+    if(!shadow) {
+        dif = shape_color * this->diffuse_strength(closest_ray, refl);
+        spc = sRGB(255, 255, 255) *
+            this->specular_strength(closest_ray, r.vel);
+    }
     
     Ray refl_ray {
         .pos = r.point_at_time(closest_t),
