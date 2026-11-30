@@ -4,9 +4,9 @@
 
 template<typename value>
 struct rgb_impl {
-    const value r;
-    const value g;
-    const value b;
+    value r;
+    value g;
+    value b;
 
     rgb_impl() = delete;
 
@@ -14,9 +14,9 @@ struct rgb_impl {
 
     rgb_impl(rgb_impl &&) = default;
 
-    rgb_impl &operator=(rgb_impl const &) = delete;
+    rgb_impl &operator=(rgb_impl const &) = default;
 
-    rgb_impl &operator=(rgb_impl &&) = delete;
+    rgb_impl &operator=(rgb_impl &&) = default;
 
     [[nodiscard]] rgb_impl with(std::optional<value> r_, std::optional<value> g_, std::optional<value> b_) {
         return {
