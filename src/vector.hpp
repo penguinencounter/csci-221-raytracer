@@ -1,14 +1,14 @@
 #pragma once
 
 struct Vector {
-    const float x;
-    const float y;
-    const float z;
+    float x;
+    float y;
+    float z;
 
     // Constructs a zero vector.
     Vector();
     Vector(Vector const &v) = default;
-    Vector(Vector &&v) = default; // I hate C++
+    // Vector(Vector &&v) = default; // I hate C++
 
     // Constructs a Vector from x, y, and z components.
     Vector(float x, float y, float z);
