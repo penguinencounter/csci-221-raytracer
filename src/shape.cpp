@@ -49,11 +49,14 @@ Plane::Plane(sRGB const &color, const float reflectivity, const Vector point, co
     : Shape(color, reflectivity), point(point), normal(normal) {
 }
 
+const float PLANE_VEL_EPSILON = 0.00001f;
+
 std::optional<float> Plane::collision_time(const Ray input) const {
     const Vector delta = input.pos - this->point;
     const float distance = delta.dot(this->normal);
-    const float vel_into_plane = input.vel.dot(this->normal);
-    float t = vel_into_plane / distance;
+    const float vel_into_plane = -input.vel.dot(this->normal);
+    if(std::abs(vel_into_plane) < PLANE_VEL_EPSILON) return {};
+    float t = distance / vel_into_plane;
     if(t < 0) return {};
     return t;
 }
