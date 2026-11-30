@@ -41,6 +41,7 @@ struct sRGB : rgb_impl<uint8_t> {
 
     sRGB operator+(sRGB const&) const;
     sRGB operator*(sRGB const&) const;
+    sRGB operator*(float const) const;
 };
 
 struct sRGBf : rgb_impl<float> {
