@@ -1,11 +1,14 @@
 #pragma once
 #include "vector.hpp"
+#include <ostream>
 
 // TODO: do we need more props for this? -m
 
 struct Ray {
     Vector pos;
     Vector vel;
+
+    friend std::ostream &operator<<(std::ostream &o, Ray const &r);
 
     // Gets value of t at a point p along the ray.
     [[nodiscard]] float time_at_point(Vector p) const;

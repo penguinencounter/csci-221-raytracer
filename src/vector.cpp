@@ -25,6 +25,11 @@ Vector operator*(float s, Vector const &v) {
     return v * s;
 }
 
+std::ostream &operator<<(std::ostream &o, Vector const &v) {
+    o << "(" << v.x << " " << v.y << " " << v.z << ")";
+    return o;
+}
+
 float Vector::dot(Vector const &v) const {
     return (this->x * v.x) + (this->y * v.y) + (this->z * v.z);
 }

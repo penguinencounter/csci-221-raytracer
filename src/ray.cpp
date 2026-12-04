@@ -1,5 +1,11 @@
 #include "ray.hpp"
 
+std::ostream &operator<<(std::ostream &o, Ray const &v) {
+    o << "Ray(pos = " << v.pos << ", vel = " << v.vel << ")";
+    return o;
+}
+
+
 float Ray::time_at_point(const Vector p) const {
     const Vector delta = p - this->pos;
     return delta.dot(this->vel) / this->vel.length_squared();

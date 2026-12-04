@@ -1,5 +1,6 @@
 #pragma once
 
+#include <ostream>
 struct Vector {
     float x;
     float y;
@@ -34,6 +35,7 @@ struct Vector {
     Vector operator/(float s) const;
 
     friend Vector operator*(float x, Vector const &v);
+    friend std::ostream &operator<<(std::ostream &o, Vector const &v);
 
     // Projects the vector along another vector.
     Vector project_onto(Vector const &v) const;
