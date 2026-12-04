@@ -10,7 +10,7 @@ Camera::Camera(const Vector pos, const Vector facing, const float hfov, const in
     const Vector screenspace_right = facing.cross({0, 1, 0}).normalized();
     const Vector screenspace_up = screenspace_right.cross(facing).normalized();
 
-    const float half_width = std::atan(hfov);
+    const float half_width = std::atan(hfov / 2.0f);
     const float aspect = static_cast<float>(h_res) / static_cast<float>(v_res);
     const float half_height = aspect * half_width;
 
