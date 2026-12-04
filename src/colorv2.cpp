@@ -44,11 +44,7 @@ sRGB sRGB::operator*(sRGB const &other) const {
 }
 
 sRGB sRGB::operator*(float const scalar) const {
-    return {
-        clamp8(this->r * scalar), 
-        clamp8(this->g * scalar), 
-        clamp8(this->b * scalar)
-    };
+    return sRGB(sRGBf(*this) * scalar);
 }
 
 sRGBf::sRGBf(const float r, const float g, const float b) : rgb_impl(clampf(r), clampf(g), clampf(b)) {
@@ -70,5 +66,13 @@ sRGBf sRGBf::operator*(sRGBf const &other) const {
         this->r * other.r,
         this->g * other.g,
         this->b * other.b,
+    };
+}
+
+sRGBf sRGBf::operator*(const float f) const {
+    return {
+        clampf(this->r + f),
+        clampf(this->g + f),
+        clampf(this->b + f),
     };
 }

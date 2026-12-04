@@ -51,4 +51,5 @@ struct sRGBf : rgb_impl<float> {
 
     sRGBf operator+(sRGBf const&) const;
     sRGBf operator*(sRGBf const&) const;
+    sRGBf operator*(float) const;
 };
