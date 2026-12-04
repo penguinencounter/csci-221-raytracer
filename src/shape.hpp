@@ -21,7 +21,10 @@ public:
 protected:
     Shape(sRGB const &color, float reflectivity);
 
+    // Gets the earliest positive time of collision w/ the shape for an input ray.
     [[nodiscard]] virtual std::optional<float> collision_time(Ray input) const = 0;
+
+    // Gets the normal of the shape at point p (supposedly on the surface).
     [[nodiscard]] virtual Vector normal_at_point(Vector p) const = 0;
 
 public:

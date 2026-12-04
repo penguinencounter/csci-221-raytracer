@@ -8,6 +8,7 @@
 class Scene {
 private:
     // TODO: add camera information
+    // TODO: make max reflections a field rather than a constant (?)
 
     float ambient;
     float specular_intensity;
@@ -16,15 +17,31 @@ private:
     sRGB background_color;
     std::vector<std::unique_ptr<Shape>> shapes;
 
+    // Checks whether a point is in shadow.
     bool in_shadow(Vector pt);
+
+    // Helper function for getting the color of a ray. Returns #000000 if depth is higher than maximum, otherwise recurs with depth-1 on reflected ray.
     sRGB ray_color_helper(Ray r, int depth);
+
+    // Gets the strength of ambient lighting depending on a shape's reflectivity.
     float ambient_strength(float refl);
+
+    // Gets the strength of diffuse lighting depending on collision vector & reflectivity.
     float diffuse_strength(Ray col, float refl);
+
+    // Gets the strength of specular lighting depending on normal vector & original ray.
     float specular_strength(Ray col, Vector dir);
 
 public:
+    // Constructs an empty scene with some arbitrary parameters.
     Scene();
+
+    // Constructs an empty scene from an incomprehensible list of parameters.
     Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color);
+
+    // Gets the final color of the given ray.
     sRGB ray_color(Ray r);
+
+    // Adds a shape to the scene.
     void add_shape(std::unique_ptr<Shape> &&s);
 };
