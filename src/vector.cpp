@@ -1,9 +1,11 @@
 #include "vector.hpp"
 #include <cmath>
 
-Vector::Vector() : x(0.0), y(0.0), z(0.0) {}
+Vector::Vector() : x(0.0), y(0.0), z(0.0) {
+}
 
-Vector::Vector(float x, float y, float z) : x(x), y(y), z(z){}
+Vector::Vector(float x, float y, float z) : x(x), y(y), z(z) {
+}
 
 Vector Vector::operator+(Vector const &v) const {
     return Vector(this->x + v.x, this->y + v.y, this->z + v.z);
@@ -32,6 +34,14 @@ std::ostream &operator<<(std::ostream &o, Vector const &v) {
 
 float Vector::dot(Vector const &v) const {
     return (this->x * v.x) + (this->y * v.y) + (this->z * v.z);
+}
+
+Vector Vector::cross(Vector const &v) const {
+    return {
+        y * v.z - z * v.y,
+        z * v.x - x * v.z,
+        x * v.y - y * v.x
+    };
 }
 
 float Vector::length_squared() const {

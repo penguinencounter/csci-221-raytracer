@@ -18,4 +18,5 @@ add_executable(
         src/shape.cpp src/shape.hpp
         src/ray.cpp src/ray.hpp
         src/colorv2.cpp src/colorv2.hpp
+        src/camera.cpp src/camera.hpp
 )

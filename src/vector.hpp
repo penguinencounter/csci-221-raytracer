@@ -17,6 +17,9 @@ struct Vector {
     // Returns dot product with another vector.
     float dot(Vector const &v) const;
 
+    // Returns cross product with another vector.
+    Vector cross(Vector const &v) const;
+
     // Returns the square of the vector's magnitude (fast).
     float length_squared() const;
 
