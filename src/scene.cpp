@@ -5,11 +5,12 @@
 #include <cmath>
 #include <memory>
 
-Scene::Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos) :
-    ambient(ambient), specular_intensity(specular_intensity), specular_power(specular_power), light_pos(light_pos), shapes()
+Scene::Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color) :
+    ambient(ambient), specular_intensity(specular_intensity), specular_power(specular_power),
+    light_pos(light_pos), background_color(background_color), shapes()
     {}
 
-Scene::Scene() : Scene(0.3f, 1.0f, 5.0f, {}) {};
+Scene::Scene() : Scene(0.3f, 1.0f, 5.0f, {}, { 255, 255, 255 }) {};
 
 const float SHADOW_MAX_T = 0.99999f;
 
@@ -50,7 +51,7 @@ sRGB Scene::ray_color_helper(Ray r, int depth) {
         }
     }
 
-    if(closest_idx == -1) return {0, 0, 0};
+    if(closest_idx == -1) return this->background_color;
 
     std::unique_ptr<Shape> &s = this->shapes[closest_idx];
     sRGB shape_color = s->color;

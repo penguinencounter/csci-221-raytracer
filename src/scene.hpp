@@ -13,6 +13,7 @@ private:
     float specular_intensity;
     float specular_power;
     Vector light_pos;
+    sRGB background_color;
     std::vector<std::unique_ptr<Shape>> shapes;
 
     bool in_shadow(Vector pt);
@@ -23,7 +24,7 @@ private:
 
 public:
     Scene();
-    Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos);
+    Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color);
     sRGB ray_color(Ray r);
     void add_shape(std::unique_ptr<Shape> &&s);
 };
