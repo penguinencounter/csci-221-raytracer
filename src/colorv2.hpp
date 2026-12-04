@@ -18,6 +18,12 @@ struct rgb_impl {
 
     rgb_impl &operator=(rgb_impl &&) = default;
 
+    bool operator==(rgb_impl<value> other) {
+        return this->r == other.r &&
+            this->g == other.g &&
+            this->b == other.b;
+    }
+
     [[nodiscard]] rgb_impl with(std::optional<value> r_, std::optional<value> g_, std::optional<value> b_) {
         return {
             r_.value_or(this->r),
