@@ -3,3 +3,8 @@
 .vscode
 **/.DS_Store
 .clangd
+CMakeFiles/*
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+main
