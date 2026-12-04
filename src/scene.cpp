@@ -32,14 +32,14 @@ sRGB Scene::ray_color_helper(Ray r, int depth) {
     int closest_idx = -1;
     Ray closest_ray = {};
 
-    for(int i = 0; i < this->shapes.size(); ++i) {
+    for(size_t i = 0; i < this->shapes.size(); ++i) {
         std::optional<Ray> col = this->shapes[i]->collide(r);
         if(!col) continue;
 
         float t = r.time_at_point(col->pos);
         if(t < closest_t) {
             closest_t = t;
-            closest_idx = i;
+            closest_idx = static_cast<int>(i);
             closest_ray = col.value();
         }
     }

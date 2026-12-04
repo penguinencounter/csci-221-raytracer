@@ -19,4 +19,5 @@ add_executable(
         src/ray.cpp src/ray.hpp
         src/colorv2.cpp src/colorv2.hpp
         src/camera.cpp src/camera.hpp
+        src/scene.cpp src/scene.hpp
 )
