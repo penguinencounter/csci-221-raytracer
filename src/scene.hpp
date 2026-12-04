@@ -22,5 +22,8 @@ private:
     float specular_strength(Ray col, Vector dir);
 
 public:
+    Scene();
+    Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos);
     sRGB ray_color(Ray r);
+    void add_shape(std::unique_ptr<Shape> &&s);
 };

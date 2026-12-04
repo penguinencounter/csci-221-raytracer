@@ -1,8 +1,10 @@
 #include <cassert>
 #include <iostream>
+#include <memory>
 
 #include "src/colorv2.hpp"
 #include "src/shape.hpp"
+#include "src/scene.hpp"
 
 void test_collide(Shape const &s, Ray const &r, bool expect_collide) {
     std::optional<Ray> col = s.collide(r);
@@ -31,4 +33,18 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
     test_collide(pl, r, true);
     test_collide(pl, r2, true);
     test_collide(pl, r3, false);
+
+    Scene s;
+    auto bottom = std::unique_ptr<Shape>(new Plane({ 255, 255, 0 }, 0.7f, { 0, -5, 0 }, { 0, 1, 0 }));
+    auto top = std::unique_ptr<Shape>(new Plane({ 0, 255, 255 }, 0.7f, { 0, 5, 0 }, { 0, -1, 0 }));
+    auto sph1 = std::unique_ptr<Shape>(new Sphere({ 255, 0, 255 }, 0.7f, { 2, 1, 1 }, 1.5f ));
+    auto sph2 = std::unique_ptr<Shape>(new Sphere({ 255, 255, 255 }, 0.7f, { -2, -2, 5 }, 2.0f ));
+
+    s.add_shape(std::move(bottom));
+    s.add_shape(std::move(top));
+    s.add_shape(std::move(sph1));
+    s.add_shape(std::move(sph2));
+
+    s.ray_color({ { 99, 0, 99 }, { 0, 1, 1 } }); // test infinite reflections
+    s.ray_color({ { 0, 0, 0}, { 2.14f, 0.12f, 0.5f } }); // this probably tests something meaningful i think
 }

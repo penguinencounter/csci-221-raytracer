@@ -5,6 +5,12 @@
 #include <cmath>
 #include <memory>
 
+Scene::Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos) :
+    ambient(ambient), specular_intensity(specular_intensity), specular_power(specular_power), light_pos(light_pos), shapes()
+    {}
+
+Scene::Scene() : Scene(0.3f, 1.0f, 5.0f, {}) {};
+
 const float SHADOW_MAX_T = 0.99999f;
 
 bool Scene::in_shadow(Vector pt) {
@@ -93,4 +99,8 @@ float Scene::specular_strength(Ray col, Vector dir) {
     Vector half = (lt + dir.normalized()).normalized();
     return this->specular_intensity *
         std::pow((1 - half.dot(col.vel)), this->specular_power);
+}
+
+void Scene::add_shape(std::unique_ptr<Shape> &&s) {
+    this->shapes.push_back(std::move(s));
 }
