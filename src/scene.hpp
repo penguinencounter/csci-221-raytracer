@@ -5,6 +5,8 @@
 #include <memory>
 #include <vector>
 
+#include "camera.hpp"
+
 class Scene {
 private:
     // TODO: add camera information
@@ -16,6 +18,7 @@ private:
     Vector light_pos;
     sRGB background_color;
     std::vector<std::unique_ptr<Shape>> shapes;
+    Camera camera;
 
     // Checks whether a point is in shadow.
     bool in_shadow(Vector pt);
@@ -37,7 +40,7 @@ public:
     Scene();
 
     // Constructs an empty scene from an incomprehensible list of parameters.
-    Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color);
+    Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color, const Camera &camera);
 
     // Gets the final color of the given ray.
     sRGB ray_color(Ray r);

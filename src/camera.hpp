@@ -5,19 +5,12 @@
 class Camera {
 public:
     Vector position;
-    float hfov;
     int h_res;
     int v_res;
-    Vector basis_right;
-    Vector basis_up;
-    Vector screen_center;
-    Vector top_left;
-    float width;
-    float height;
 
     Camera() = delete;
 
-    Camera(Vector pos, Vector facing, float hfov, int h_res, int v_res);
+    Camera(Vector pos, int h_res, int v_res);
 
     Camera(Camera const &) = default;
 
