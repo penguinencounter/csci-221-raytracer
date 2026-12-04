@@ -1,3 +1,4 @@
+#pragma once
 #include "colorv2.hpp"
 #include "shape.hpp"
 #include "vector.hpp"
