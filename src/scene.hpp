@@ -21,19 +21,19 @@ private:
     Camera camera;
 
     // Checks whether a point is in shadow.
-    bool in_shadow(Vector pt);
+    bool in_shadow(Vector pt) const;
 
     // Helper function for getting the color of a ray. Returns #000000 if depth is higher than maximum, otherwise recurs with depth-1 on reflected ray.
-    sRGB ray_color_helper(Ray r, int depth);
+    sRGB ray_color_helper(Ray r, int depth) const;
 
     // Gets the strength of ambient lighting depending on a shape's reflectivity.
-    float ambient_strength(float refl);
+    float ambient_strength(float refl) const;
 
     // Gets the strength of diffuse lighting depending on collision vector & reflectivity.
-    float diffuse_strength(Ray col, float refl);
+    float diffuse_strength(Ray col, float refl) const;
 
     // Gets the strength of specular lighting depending on normal vector & original ray.
-    float specular_strength(Ray col, Vector dir);
+    float specular_strength(Ray col, Vector dir) const;
 
 public:
     // Constructs an empty scene with some arbitrary parameters.
@@ -43,8 +43,11 @@ public:
     Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color, const Camera &camera);
 
     // Gets the final color of the given ray.
-    sRGB ray_color(Ray r);
+    sRGB ray_color(Ray r) const;
 
     // Adds a shape to the scene.
     void add_shape(std::unique_ptr<Shape> &&s);
+
+    // Gets the color of specified pixel.
+    sRGB get_pixel(int x, int y) const;
 };

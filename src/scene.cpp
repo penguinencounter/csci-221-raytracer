@@ -14,7 +14,7 @@ Scene::Scene() : Scene(0.3f, 1.0f, 5.0f, {}, {255, 255, 255}, {{0, 0, 0}, 512, 5
 
 const float SHADOW_MAX_T = 0.99999f;
 
-bool Scene::in_shadow(Vector pt) {
+bool Scene::in_shadow(Vector pt) const {
     Vector delta = pt - this->light_pos;
     Ray r = Ray(this->light_pos, delta);
 
@@ -33,7 +33,7 @@ bool Scene::in_shadow(Vector pt) {
 const float REFL_EPSILON = 0.00001f;
 const int MAX_REFLECTIONS = 10;
 
-sRGB Scene::ray_color_helper(Ray r, int depth) {
+sRGB Scene::ray_color_helper(Ray r, int depth) const {
     if(depth >= MAX_REFLECTIONS) return {0, 0, 0};
     float closest_t = INFINITY;
     int closest_idx = -1;
@@ -53,7 +53,7 @@ sRGB Scene::ray_color_helper(Ray r, int depth) {
 
     if(closest_idx == -1) return this->background_color;
 
-    std::unique_ptr<Shape> &s = this->shapes[closest_idx];
+    const std::unique_ptr<Shape> &s = this->shapes[closest_idx];
     sRGB shape_color = s->color;
     float refl = s->reflectivity;
     bool shadow = this->in_shadow(closest_ray.pos);
@@ -79,15 +79,15 @@ sRGB Scene::ray_color_helper(Ray r, int depth) {
     return amb + dif + spc + ref;
 }
 
-sRGB Scene::ray_color(Ray r) {
+sRGB Scene::ray_color(Ray r) const{
     return this->ray_color_helper(r, 0);
 }
 
-float Scene::ambient_strength(float refl) {
+float Scene::ambient_strength(float refl) const {
     return this->ambient * (1 - refl);
 }
 
-float Scene::diffuse_strength(Ray col, float refl) {
+float Scene::diffuse_strength(Ray col, float refl) const {
     // I think it's not mathematically correct that the reflectivity factor
     // should be multiplied twice like this, but it's what the spec says.
     float amb = this->ambient_strength(refl);
@@ -95,7 +95,7 @@ float Scene::diffuse_strength(Ray col, float refl) {
     return (1 - amb) * (1 - refl) * std::max(0.0f, col.vel.dot(lt));
 }
 
-float Scene::specular_strength(Ray col, Vector dir) {
+float Scene::specular_strength(Ray col, Vector dir) const {
     Vector lt = this->light_pos - col.pos;
     Vector half = (lt + dir.normalized()).normalized();
     return this->specular_intensity *
@@ -104,4 +104,8 @@ float Scene::specular_strength(Ray col, Vector dir) {
 
 void Scene::add_shape(std::unique_ptr<Shape> &&s) {
     this->shapes.push_back(std::move(s));
+}
+
+sRGB Scene::get_pixel(int x, int y) const {
+    return this->ray_color(this->camera.make_ray(x, y));
 }
