@@ -46,7 +46,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
     s.add_shape(std::move(sph1));
     s.add_shape(std::move(sph2));
 
-    s.ray_color({ { 99, 0, 99 }, { 0, 1, 1 } }); // test infinite reflections
-    s.ray_color({ { 0, 0, 0}, { 2.14f, 0.12f, 0.5f } }); // this probably tests something meaningful i think
+    sRGB c1 = s.ray_color({ { 99, 0, 99 }, { 0, 1, 1 } }); // test infinite reflections
+    std::cout << c1 << std::endl;
+    sRGB c2 = s.ray_color({ { 0, 0, 0}, { 2.14f, 0.12f, 0.5f } }); // this probably tests something meaningful i think
+    std::cout << c2 << std::endl;
     assert(s.ray_color({ { 99, 0, 99 }, { 1, 0, 0 } }) == sRGB(32, 43, 54)); // test background color
 }
