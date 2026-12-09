@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <memory>
+// #include <iostream>
 
 Scene::Scene(float ambient, float specular_intensity, float specular_power, Vector light_pos, sRGB background_color, const Camera &camera) :
     ambient(ambient), specular_intensity(specular_intensity), specular_power(specular_power),
@@ -34,7 +35,10 @@ const float REFL_EPSILON = 0.00001f;
 const int MAX_REFLECTIONS = 10;
 
 sRGB Scene::ray_color_helper(Ray r, int depth) const {
-    if(depth >= MAX_REFLECTIONS) return {0, 0, 0};
+    if(depth >= MAX_REFLECTIONS) {
+        // std::cout << "max depth" << std::endl;
+        return {0, 0, 0};
+    }
     float closest_t = INFINITY;
     int closest_idx = -1;
     Ray closest_ray = {};
@@ -58,14 +62,17 @@ sRGB Scene::ray_color_helper(Ray r, int depth) const {
     float refl = s->reflectivity;
     bool shadow = this->in_shadow(closest_ray.pos);
 
+    float ambs = this->ambient_strength(refl);
+    float difs = this->diffuse_strength(closest_ray, refl);
+    float spcs = this->specular_strength(closest_ray, r.vel);
+
     // FIXME: maybe do these in sRGBf to avoid rounding errors
-    sRGB amb = shape_color * this->ambient_strength(refl);
+    sRGB amb = shape_color * ambs;
     sRGB dif {0, 0, 0};
     sRGB spc {0, 0, 0};
     if(!shadow) {
-        dif = shape_color * this->diffuse_strength(closest_ray, refl);
-        spc = sRGB(255, 255, 255) *
-            this->specular_strength(closest_ray, r.vel);
+        dif = shape_color * difs;
+        spc = sRGB(255, 255, 255) * spcs;
     }
     
     Ray refl_ray {
@@ -75,6 +82,14 @@ sRGB Scene::ray_color_helper(Ray r, int depth) const {
     refl_ray = refl_ray.ray_at_time(REFL_EPSILON);
     
     sRGB ref = this->ray_color_helper(refl_ray, depth + 1) * refl;
+
+    // std::cout << "ambs: " << ambs << std::endl;
+    // std::cout << "difs: " << difs << std::endl;
+    // std::cout << "spcs: " << spcs << std::endl;
+    // std::cout << "amb: " << amb << std::endl;
+    // std::cout << "dif: " << amb << std::endl;
+    // std::cout << "spc: " << spc << std::endl;
+    // std::cout << "ref: " << ref << std::endl;
 
     return amb + dif + spc + ref;
 }
