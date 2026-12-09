@@ -19,6 +19,10 @@ add_library(
         src/colorv2.cpp src/colorv2.hpp
         src/camera.cpp src/camera.hpp
         src/scene.cpp src/scene.hpp
+        src/png/png.cpp src/png/png.hpp
+        src/png/crc32.cpp src/png/crc32.hpp
+        src/png/adler32.cpp src/png/adler32.hpp
+        src/png/zlib_deflate.cpp src/png/zlib_deflate.hpp
 )
 
 add_executable(main main.cpp)
@@ -26,3 +30,6 @@ target_link_libraries(main raytracer)
 
 add_executable(default_scene default_scene.cpp)
 target_link_libraries(default_scene raytracer)
+
+add_executable(test_png test_png.cpp)
+target_link_libraries(test_png raytracer)
