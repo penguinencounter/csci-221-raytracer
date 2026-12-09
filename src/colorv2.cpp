@@ -76,3 +76,7 @@ sRGBf sRGBf::operator*(const float f) const {
         clampf(this->b + f),
     };
 }
+
+std::ostream &operator<<(std::ostream &o, sRGB c) {
+    return o << "sRGB(" << (int)c.r << ", " << (int)c.g << ", " << (int)c.b << ")";
+}

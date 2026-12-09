@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <optional>
+#include <ostream>
 
 template<typename value>
 struct rgb_impl {
@@ -48,6 +49,8 @@ struct sRGB : rgb_impl<uint8_t> {
     sRGB operator+(sRGB const&) const;
     sRGB operator*(sRGB const&) const;
     sRGB operator*(float const) const;
+
+    friend std::ostream &operator<<(std::ostream &o, sRGB c);
 };
 
 struct sRGBf : rgb_impl<float> {
