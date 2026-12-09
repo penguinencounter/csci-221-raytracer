@@ -10,7 +10,7 @@ Scene::Scene(float ambient, float specular_intensity, float specular_power, Vect
     light_pos(light_pos), background_color(background_color), camera(camera)
     {}
 
-Scene::Scene() : Scene(0.3f, 1.0f, 5.0f, {}, {255, 255, 255}, {{0, 0, 0}, {1, 0, 0}, 1.570796f, 512, 512}) {};
+Scene::Scene() : Scene(0.3f, 1.0f, 5.0f, {}, {255, 255, 255}, {{0, 0, 0}, 512, 512}) {};
 
 const float SHADOW_MAX_T = 0.99999f;
 

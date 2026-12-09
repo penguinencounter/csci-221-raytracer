@@ -11,9 +11,8 @@ set(CMAKE_CXX_FLAGS ${comp_flags})
 set(CMAKE_C_LINK_FLAGS ${link_flags})
 set(CMAKE_CXX_LINK_FLAGS ${link_flags})
 
-add_executable(
-        main
-        main.cpp
+add_library(
+        raytracer
         src/vector.cpp src/vector.hpp
         src/shape.cpp src/shape.hpp
         src/ray.cpp src/ray.hpp
@@ -21,3 +20,9 @@ add_executable(
         src/camera.cpp src/camera.hpp
         src/scene.cpp src/scene.hpp
 )
+
+add_executable(main main.cpp)
+target_link_libraries(main raytracer)
+
+add_executable(default_scene default_scene.cpp)
+target_link_libraries(default_scene raytracer)

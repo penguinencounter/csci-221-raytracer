@@ -34,7 +34,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
     test_collide(pl, r2, true);
     test_collide(pl, r3, false);
 
-    Scene s { 0.3, 0.7, 5, { 0, 0, 0 }, { 32, 43, 54 }, TODO};
+    Camera c { {0, 0, 0}, 512, 512 };
+    Scene s { 0.3, 0.7, 5, { 0, 0, 0 }, { 32, 43, 54 }, c};
     auto bottom = std::unique_ptr<Shape>(new Plane({ 255, 255, 0 }, 0.7f, { 0, -5, 0 }, { 0, 1, 0 }));
     auto top = std::unique_ptr<Shape>(new Plane({ 0, 255, 255 }, 0.7f, { 0, 5, 0 }, { 0, -1, 0 }));
     auto sph1 = std::unique_ptr<Shape>(new Sphere({ 255, 0, 255 }, 0.7f, { 2, 1, 1 }, 1.5f ));
