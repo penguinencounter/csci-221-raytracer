@@ -8,7 +8,7 @@
 #include "camera.hpp"
 
 class Scene {
-private:
+public:
     // TODO: add camera information
     // TODO: make max reflections a field rather than a constant (?)
 

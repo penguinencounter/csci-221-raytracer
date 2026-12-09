@@ -1,5 +1,8 @@
 #include "src/scene.hpp"
 #include <memory>
+#include <fstream>
+
+#include "src/png/png.hpp"
 
 static std::unique_ptr<Scene> scene_definition() {
     const Camera camera = {{.5f, -1.f, .5f}, 512, 512};
@@ -27,5 +30,19 @@ static std::unique_ptr<Scene> scene_definition() {
 }
 
 int main() {
-    auto scene = scene_definition();
+    const auto scene = scene_definition();
+    auto bitmap = PNGBitmap{};
+    const int w = scene->camera.h_res;
+    const int h = scene->camera.v_res;
+    bitmap.configure(w, h);
+    for (int y = 0; y < h; y++) {
+        for (int x = 0; x < w; x++) {
+            bitmap.set_pixel(x, y, scene->get_pixel(x, y));
+        }
+    }
+    auto png = bitmap.encode();
+    std::ofstream output{};
+    output.open("render.png", std::ios_base::out | std::ios_base::binary);
+    output.write(reinterpret_cast<const char *>(png.data()), static_cast<long>(png.size()));
+    output.close();
 }
