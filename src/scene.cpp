@@ -107,14 +107,15 @@ float Scene::diffuse_strength(Ray col, float refl) const {
     // should be multiplied twice like this, but it's what the spec says.
     float amb = this->ambient_strength(refl);
     Vector lt = this->light_pos - col.pos;
-    return (1 - amb) * (1 - refl) * std::max(0.0f, col.vel.dot(lt));
+    // TODO(?): add "realistic" lighting falloff by dividing by lt.length_squared()
+    return (1 - amb) * (1 - refl) * std::max(0.0f, col.vel.dot(lt.normalized()));
 }
 
 float Scene::specular_strength(Ray col, Vector dir) const {
     Vector lt = this->light_pos - col.pos;
-    Vector half = (lt + dir.normalized()).normalized();
+    Vector half = (lt.normalized() - dir.normalized()).normalized();
     return this->specular_intensity *
-        std::pow((1 - half.dot(col.vel)), this->specular_power);
+        std::pow(std::max<float>(0, half.dot(col.vel.normalized())), this->specular_power);
 }
 
 void Scene::add_shape(std::unique_ptr<Shape> &&s) {
