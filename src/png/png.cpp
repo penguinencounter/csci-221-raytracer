@@ -74,9 +74,10 @@ void PNGBitmap::set_pixel(uint32_t x, uint32_t y, struct sRGB color) {
 
 bool PNGBitmap::check_integrity() const {
     if (grid.size() != height) return false;
-    return std::all_of(grid.begin(), grid.end(), [&](auto const &row) {
-        return row.size() == width;
-    });
+    for (auto const& row : grid) {
+        if (row.size() != width) return false;
+    }
+    return true;
 }
 
 cbuf PNGBitmap::encode() const {
