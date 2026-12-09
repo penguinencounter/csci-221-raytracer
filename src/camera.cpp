@@ -10,6 +10,6 @@ Ray Camera::make_ray(const int x, const int y) const {
     const Vector at = {x_frac, 0, 1.0f - y_frac};
     return {
         .pos = position,
-        .vel = at
+        .vel = at - position
     };
 }
