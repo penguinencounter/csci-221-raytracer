@@ -12,3 +12,4 @@ default_scene
 test_png
 libraytracer.a
 build/
+render.png
