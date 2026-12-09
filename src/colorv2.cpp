@@ -71,9 +71,9 @@ sRGBf sRGBf::operator*(sRGBf const &other) const {
 
 sRGBf sRGBf::operator*(const float f) const {
     return {
-        clampf(this->r + f),
-        clampf(this->g + f),
-        clampf(this->b + f),
+        clampf(this->r * f),
+        clampf(this->g * f),
+        clampf(this->b * f),
     };
 }
 
