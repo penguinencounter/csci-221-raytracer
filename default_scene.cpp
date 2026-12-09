@@ -9,6 +9,7 @@ static std::unique_ptr<Scene> scene_definition() {
         camera
     });
 
+    // ADD SHAPES HERE
     scene->add_shape(Plane{
         {255, 255, 255}, 0.f, {0, 0, 0}, {0, 0, 1}
     });
