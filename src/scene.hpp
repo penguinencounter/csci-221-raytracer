@@ -48,6 +48,16 @@ public:
     // Adds a shape to the scene.
     void add_shape(std::unique_ptr<Shape> &&s);
 
+    // Adds a shape to the scene.
+    template<typename T>
+    void add_shape(T &&structure);
+
     // Gets the color of specified pixel.
     sRGB get_pixel(int x, int y) const;
 };
+
+template<typename T>
+void Scene::add_shape(T &&structure) {
+    std::unique_ptr<Shape> shape = std::make_unique<T>(structure);
+    add_shape(std::move(shape));
+}
